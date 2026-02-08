@@ -33,6 +33,12 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# ENS registry (contains wallet addresses)
+ens-registry.json
+
+# Privacy balances (off-chain balance tracking)
+privacy-balances.json
+
 # vercel
 .vercel
 

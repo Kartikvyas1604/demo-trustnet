@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 TrustNet Demo - ETHGlobal HackMoney 2026
 
-## Getting Started
+Multi-chain payment routing system demonstrating integration with **4 bounties**:
 
-First, run the development server:
+- 🟡 **Yellow Network** - Instant off-chain settlements (<100ms)
+- 🦄 **Uniswap v4** - Privacy-preserving swaps with ZK proofs
+- 🌊 **Sui Blockchain** - Programmable Transaction Blocks (PTBs) for batch payroll
+- 🌐 **ENS** - Multi-chain name resolution for payments
+
+## 🎯 Quick Start
 
 ```bash
+# Install dependencies
+npm install
+cd backend && npm install && cd ..
+cd circuits && npm install && cd ..
+
+# Set up environment
+cp .env.example .env
+# Add your Alchemy API key to .env
+
+# Run the demo
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Open [http://localhost:3000](http://localhost:3000)** - auto-redirects to demo page
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📋 Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Smart Transaction Routing
+- **< $100** → Routes to **Yellow Network** (instant, <100ms)
+- **Privacy Mode** → Routes to **Uniswap v4** (ZK privacy hook)
+- **Batch Payments** → Routes to **Sui** (PTB batching)
+- **ENS Integration** → Multi-chain address resolution
 
-## Learn More
+### Demo Interface
+- Real-time routing decisions
+- Gas estimates per protocol
+- Transaction simulation
+- Live stats dashboard
 
-To learn more about Next.js, take a look at the following resources:
+## 🏆 Bounties Explained
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+See [BOUNTIES.md](BOUNTIES.md) for detailed bounty requirements and [JUDGES_GUIDE.md](JUDGES_GUIDE.md) for quick verification.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📁 Project Structure
 
-## Deploy on Vercel
+```
+/backend       - TypeScript services & smart contracts
+/contracts     - Sui Move contracts
+/uniswap       - Uniswap v4 Solidity hooks
+/circuits      - Circom ZK circuits
+/src/app       - Next.js frontend & API routes
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🛠️ Deployment (Optional)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To deploy contracts to testnets:
+
+```bash
+# Install Foundry
+curl -L https://foundry.paradigm.xyz | bash
+foundryup
+
+# Install Sui CLI
+cargo install --locked --git https://github.com/MystenLabs/sui.git --branch devnet sui
+
+# Deploy all contracts
+./deploy-all.sh
+```
+
+## 📚 Documentation
+
+- [BOUNTIES.md](BOUNTIES.md) - Comprehensive bounty documentation
+- [JUDGES_GUIDE.md](JUDGES_GUIDE.md) - Quick reference for judges
+- [backend/README.md](backend/README.md) - Backend architecture
+- [contracts/README.md](contracts/README.md) - Sui contracts guide
+- [uniswap/README.md](uniswap/README.md) - Uniswap v4 hooks
+
+---
+
+Built for **ETHGlobal HackMoney 2026** 🌟
